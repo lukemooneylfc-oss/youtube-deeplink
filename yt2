@@ -1,0 +1,151 @@
+index.html
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Watch on YouTube</title>
+  <meta name="description" content="Opens the YouTube app for the best experience and prompts you to subscribe.">
+  <!-- Social preview -->
+  <meta property="og:title" content="Watch this on YouTube">
+  <meta property="og:description" content="Opens the YouTube app for the best experience and prompts you to subscribe.">
+  <meta property="og:type" content="video.other">
+  <meta property="og:url" content="https://www.youtube.com/watch?v=SFgJKlVVhqw">
+  <meta property="og:site_name" content="YouTube">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <style>
+    :root {
+      --bg: #0f0f10;
+      --card: #1a1b1e;
+      --text: #f6f7f9;
+      --muted: #b6bcc8;
+      --cta: #ff0033;
+      --cta2: #2563eb;
+      --ok: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(1200px 800px at 70% -10%, #1b1c20, var(--bg));
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 560px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0)) , var(--card);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+    }
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: 1.35rem;
+      letter-spacing: 0.2px;
+    }
+    p { color: var(--muted); margin: 0 0 18px 0; line-height: 1.45; }
+    .btns { display: grid; gap: 10px; margin-top: 14px; }
+    .btn {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      padding: 14px 16px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 650;
+      color: white;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .primary { background: var(--cta); }
+    .secondary { background: var(--cta2); }
+    .ghost { background: transparent; }
+    .hint { font-size: .88rem; color: var(--muted); margin-top: 8px; }
+    .badge { display:inline-block; padding:2px 8px; border-radius: 999px; background:#111827; border:1px solid rgba(255,255,255,0.08); font-size:.78rem; color:#9ca3af; margin-left: 6px; }
+    .small { font-size: .86rem; }
+    .row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .yt {
+      width: 28px; height: 20px; display:inline-block; background:#ff0033; border-radius:4px; position:relative; margin-right:6px;
+    }
+    .yt:after {
+      content:""; position:absolute; left:9px; top:5px; width:0; height:0; border-left:10px solid white; border-top:5px solid transparent; border-bottom:5px solid transparent;
+    }
+    .fine { font-size: .8rem; color: #a1a1aa; margin-top: 14px; }
+    code { background:#0b0b0c; padding: 2px 6px; border-radius:6px; border:1px solid rgba(255,255,255,0.08); }
+  </style>
+
+  <script>
+    // ---- CONFIG ----
+    const VIDEO_ID = "SFgJKlVVhqw";
+    // Replace this with your channel handle OR Channel ID for the subscribe popup:
+    // Examples:
+    //   https://www.youtube.com/@YourHandle?sub_confirmation=1
+    //   https://www.youtube.com/channel/UCxxxxxxxx?sub_confirmation=1
+    const SUBSCRIBE_URL = "https://www.youtube.com/@lukehmooney?sub_confirmation=1";
+
+    const WEB_URL = "https://www.youtube.com/watch?v=" + VIDEO_ID;
+    const IOS_APP_URL = "youtube://watch?v=" + VIDEO_ID;
+    const ANDROID_INTENT_URL = "intent://www.youtube.com/watch?v=" + VIDEO_ID + "#Intent;scheme=https;package=com.google.android.youtube;end";
+
+    function isiOS() { return /iP(hone|od|ad)/.test(navigator.userAgent); }
+    function isAndroid() { return /Android/i.test(navigator.userAgent); }
+
+    function tryOpenApp() {
+      const start = Date.now();
+      // Attempt deep link
+      if (isiOS()) {
+        window.location.href = IOS_APP_URL;
+      } else if (isAndroid()) {
+        window.location.href = ANDROID_INTENT_URL;
+      } else {
+        // Desktop: just show page, no auto-redirect
+        return;
+      }
+      // Fallback to web after a short timeout if app didn't open
+      setTimeout(() => {
+        const hidden = document.hidden || document.webkitHidden;
+        const elapsed = Date.now() - start;
+        if (!hidden && elapsed < 2000) {
+          window.location.href = WEB_URL;
+        }
+      }, 1200);
+    }
+
+    function openAppExplicit() {
+      if (isiOS()) window.location.href = IOS_APP_URL;
+      else if (isAndroid()) window.location.href = ANDROID_INTENT_URL;
+      else window.location.href = WEB_URL;
+    }
+
+    function openWeb() { window.location.href = WEB_URL; }
+    function openSubscribe() { window.location.href = SUBSCRIBE_URL; }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // Auto-attempt to open the app when the page loads on mobile.
+      tryOpenApp();
+    });
+  </script>
+</head>
+<body>
+  <main class="card">
+    <div class="row">
+      <span class="yt"></span>
+      <h1>Opening in the YouTube app…</h1>
+      <span class="badge">Best experience</span>
+    </div>
+    <p>If the app doesn’t open in a moment, tap a button below.</p>
+
+    <div class="btns">
+      <a class="btn primary" href="javascript:void(0)" onclick="openAppExplicit()">Open in YouTube App</a>
+      <a class="btn ghost" href="javascript:void(0)" onclick="openWeb()">Watch in Browser</a>
+      <a class="btn secondary" href="javascript:void(0)" onclick="openSubscribe()">Subscribe (Popup)</a>
+    </div>
+
+    
+    
+  </main>
+
+
+</body></html>
